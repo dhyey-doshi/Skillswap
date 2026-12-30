@@ -2,7 +2,10 @@
  * Fetch API wrapper and auth session helpers for SkillSwap.
  */
 
-const API_BASE = "http://localhost:5000/api";
+const API_BASE =
+  window.location.hostname === "localhost" && window.location.port !== "5000"
+    ? "http://localhost:5000/api"
+    : "/api";
 const TOKEN_KEY = "skillswap_token";
 const STUDENT_KEY = "skillswap_student";
 

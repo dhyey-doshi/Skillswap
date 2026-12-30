@@ -13,13 +13,19 @@ from routes_sessions import sessions_bp
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="../frontend", static_url_path="")
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
 CORS(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(marketplace_bp)
 app.register_blueprint(sessions_bp)
 app.register_blueprint(coins_bp)
+
+
+@app.get("/")
+def index():
+    """Serve the SkillSwap landing page."""
+    return app.send_static_file("index.html")
 
 
 @app.get("/api/health")
