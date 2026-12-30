@@ -16,6 +16,7 @@
       <a class="navbar-brand fw-bold" href="index.html">SkillSwap</a>
       <div class="ms-auto d-flex align-items-center gap-2">
         <a href="marketplace.html" class="btn btn-outline-light btn-sm active">Marketplace</a>
+        <a href="sessions.html" class="btn btn-outline-light btn-sm">Sessions</a>
         <a id="nav-profile-link" href="auth.html" class="btn btn-outline-light btn-sm">Login / Register</a>
       </div>
     </div>
@@ -81,6 +82,32 @@
     <h5 class="mb-3">Skill Marketplace</h5>
     <div id="listings-grid" class="row g-3"></div>
   </main>
+
+  <!-- Request Session Modal -->
+  <div class="modal fade" id="requestModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="request-form">
+        <div class="modal-header">
+          <h5 class="modal-title">Send Learning Request</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="req-teacher-id" />
+          <input type="hidden" id="req-skill-id" />
+          <input type="hidden" id="req-score" />
+          <input type="hidden" id="req-reasons" />
+          <p class="small text-muted" id="req-summary"></p>
+          <div class="mb-3">
+            <label class="form-label">Message / Learning Goal</label>
+            <textarea id="req-message" class="form-control" rows="3" placeholder="Hi! I'd love to learn this skill from you..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="js/marketplace.js"></script>

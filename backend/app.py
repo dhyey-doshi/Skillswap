@@ -8,6 +8,7 @@ from flask_cors import CORS
 from db import check_db_health
 from routes_auth import auth_bp
 from routes_marketplace import marketplace_bp
+from routes_sessions import sessions_bp
 
 load_dotenv()
 
@@ -16,6 +17,7 @@ app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
 CORS(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(marketplace_bp)
+app.register_blueprint(sessions_bp)
 
 
 @app.get("/api/health")
