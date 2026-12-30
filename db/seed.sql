@@ -1,5 +1,5 @@
 -- Sample seed data for SkillSwap MVP demo
-USE skillswap;
+-- Run against your target database (e.g., railway or skillswap).
 
 INSERT IGNORE INTO Categories (name) VALUES
     ('Technology'),

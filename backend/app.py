@@ -6,12 +6,14 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 from db import check_db_health
+from routes_auth import auth_bp
 
 load_dotenv()
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
 CORS(app)
+app.register_blueprint(auth_bp)
 
 
 @app.get("/api/health")

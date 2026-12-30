@@ -1,8 +1,6 @@
 -- SkillSwap MVP MySQL Schema
+-- Run against your target database (e.g., railway or skillswap).
 -- Build MVP tables first; extend with Notes, SkillCoins, Assessments when implemented.
-
-CREATE DATABASE IF NOT EXISTS skillswap;
-USE skillswap;
 
 CREATE TABLE IF NOT EXISTS Categories (
     category_id INT AUTO_INCREMENT PRIMARY KEY,
