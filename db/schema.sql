@@ -104,3 +104,16 @@ CREATE TABLE IF NOT EXISTS Reviews (
     FOREIGN KEY (reviewer_id) REFERENCES Students(student_id) ON DELETE CASCADE,
     FOREIGN KEY (reviewee_id) REFERENCES Students(student_id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS Coin_Transactions (
+    transaction_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    amount INT NOT NULL,
+    transaction_type ENUM('bonus', 'earn', 'spend', 'refund') NOT NULL,
+    session_id INT NULL,
+    description VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_session_tx (session_id, student_id, transaction_type),
+    FOREIGN KEY (student_id) REFERENCES Students(student_id) ON DELETE CASCADE,
+    FOREIGN KEY (session_id) REFERENCES Sessions(session_id) ON DELETE SET NULL
+);

@@ -7,6 +7,7 @@ from mysql.connector import IntegrityError
 from db import get_db_connection
 from models import SkillSwapError, ValidationError
 from routes_auth import login_required
+from routes_coins import SkillCoinLedger
 
 sessions_bp = Blueprint("sessions", __name__, url_prefix="/api")
 
@@ -285,12 +286,19 @@ def update_session_status(session_id: int):
             "UPDATE Sessions SET status = %s WHERE session_id = %s",
             (next_status, session_id),
         )
+        coins_settled = None
+        if next_status == "completed":
+            coins_settled = SkillCoinLedger.settle_completed_session(cur, ses)
+
         conn.commit()
         cur.close()
+    except Exception:
+        conn.rollback()
+        raise
     finally:
         conn.close()
 
-    return jsonify({"session_id": session_id, "status": next_status}), 200
+    return jsonify({"session_id": session_id, "status": next_status, "coins_settled": coins_settled}), 200
 
 
 @sessions_bp.post("/sessions/<int:session_id>/review")

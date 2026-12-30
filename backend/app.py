@@ -7,6 +7,7 @@ from flask_cors import CORS
 
 from db import check_db_health
 from routes_auth import auth_bp
+from routes_coins import coins_bp
 from routes_marketplace import marketplace_bp
 from routes_sessions import sessions_bp
 
@@ -18,6 +19,7 @@ CORS(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(marketplace_bp)
 app.register_blueprint(sessions_bp)
+app.register_blueprint(coins_bp)
 
 
 @app.get("/api/health")
