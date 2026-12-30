@@ -18,28 +18,42 @@
         SkillSwap
       </a>
       <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
-        <a href="marketplace.html" class="btn btn-outline-light btn-sm">Marketplace</a>
+        <a href="marketplace.html" class="btn btn-outline-light btn-sm">Explore</a>
         <a href="sessions.html" class="btn btn-outline-light btn-sm">Sessions</a>
-        <a href="coins.html" class="btn btn-outline-light btn-sm">SkillCoins</a>
+        <a href="coins.html" class="btn btn-outline-light btn-sm">Coins</a>
         <span id="nav-student-name" class="badge text-bg-light"></span>
         <button id="logout-btn" class="btn btn-outline-danger btn-sm">Logout</button>
       </div>
     </div>
   </nav>
 
-  <main class="container py-4">
-    <div class="mb-4">
-      <div class="brutal-kicker mb-2">STUDENT // SKILLS &amp; AVAILABILITY</div>
-      <h2 class="fw-bold text-uppercase mb-0">My Profile</h2>
-    </div>
+  <main class="container py-4" style="max-width: 860px;">
+    <h2 class="fw-bold mb-3">My Profile</h2>
     <div id="profile-alert" class="alert d-none" role="alert"></div>
 
-    <div class="row g-4">
-      <!-- Basic Profile -->
-      <div class="col-lg-5">
-        <div class="card shadow-sm">
-          <div class="card-header bg-white fw-semibold">Profile Details</div>
-          <div class="card-body">
+    <ul class="nav nav-tabs mb-4" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-basic" type="button" role="tab">
+          Basic Info
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-skills" type="button" role="tab">
+          My Skills
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-avail" type="button" role="tab">
+          Availability
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- Tab 1: Basic Info -->
+      <div class="tab-pane fade show active" id="tab-basic" role="tabpanel">
+        <div class="card">
+          <div class="card-body p-4">
             <form id="profile-form">
               <div class="mb-3">
                 <label for="prof-name" class="form-label">Full Name</label>
@@ -53,36 +67,37 @@
                 <label for="prof-bio" class="form-label">Bio</label>
                 <textarea class="form-control" id="prof-bio" rows="3" placeholder="Tell peers what you enjoy teaching and learning..."></textarea>
               </div>
-              <div class="mb-3">
-                <label for="prof-languages" class="form-label">Languages</label>
-                <input type="text" class="form-control" id="prof-languages" />
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="prof-languages" class="form-label">Languages</label>
+                  <input type="text" class="form-control" id="prof-languages" />
+                </div>
+                <div class="col-md-6">
+                  <label for="prof-mode" class="form-label">Preferred Mode</label>
+                  <select class="form-select" id="prof-mode">
+                    <option value="online">Online</option>
+                    <option value="offline">Offline</option>
+                    <option value="both">Both</option>
+                  </select>
+                </div>
               </div>
-              <div class="mb-3">
-                <label for="prof-mode" class="form-label">Preferred Mode</label>
-                <select class="form-select" id="prof-mode">
-                  <option value="online">Online</option>
-                  <option value="offline">Offline</option>
-                  <option value="both">Both</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-primary w-100">Save Profile</button>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
             </form>
           </div>
         </div>
       </div>
 
-      <!-- Teach & Learn Skills + Availability -->
-      <div class="col-lg-7">
-        <div class="card shadow-sm mb-4">
-          <div class="card-header bg-white fw-semibold">Skills I Can Teach &amp; Want to Learn</div>
-          <div class="card-body">
-            <div class="row g-2 align-items-end mb-3">
+      <!-- Tab 2: Skills -->
+      <div class="tab-pane fade" id="tab-skills" role="tabpanel">
+        <div class="card">
+          <div class="card-body p-4">
+            <div class="row g-2 align-items-end mb-4">
               <div class="col-sm-5">
-                <label class="form-label small">Skill</label>
+                <label class="form-label">Skill</label>
                 <select id="skill-select" class="form-select"></select>
               </div>
               <div class="col-sm-3">
-                <label class="form-label small">Level</label>
+                <label class="form-label">Level</label>
                 <select id="skill-level" class="form-select">
                   <option value="beginner">Beginner</option>
                   <option value="intermediate" selected>Intermediate</option>
@@ -90,43 +105,45 @@
                 </select>
               </div>
               <div class="col-sm-4 d-flex gap-2">
-                <button type="button" id="add-teach-btn" class="btn btn-outline-success btn-sm w-50">+ Teach</button>
-                <button type="button" id="add-learn-btn" class="btn btn-outline-primary btn-sm w-50">+ Learn</button>
+                <button type="button" id="add-teach-btn" class="btn btn-outline-success w-50">+ Teach</button>
+                <button type="button" id="add-learn-btn" class="btn btn-outline-primary w-50">+ Learn</button>
               </div>
             </div>
 
-            <div class="row g-3">
+            <div class="row g-4 mb-3">
               <div class="col-md-6">
-                <h6 class="text-success">Can Teach</h6>
+                <h6 class="fw-bold">Can Teach</h6>
                 <ul id="teach-list" class="list-group list-group-flush small"></ul>
               </div>
               <div class="col-md-6">
-                <h6 class="text-primary">Want to Learn</h6>
+                <h6 class="fw-bold">Want to Learn</h6>
                 <ul id="learn-list" class="list-group list-group-flush small"></ul>
               </div>
             </div>
 
-            <button type="button" id="save-skills-btn" class="btn btn-primary mt-3">Save Skills</button>
+            <button type="button" id="save-skills-btn" class="btn btn-primary">Save Skills</button>
           </div>
         </div>
+      </div>
 
-        <div class="card shadow-sm">
-          <div class="card-header bg-white fw-semibold">Weekly Availability</div>
-          <div class="card-body">
+      <!-- Tab 3: Availability -->
+      <div class="tab-pane fade" id="tab-avail" role="tabpanel">
+        <div class="card">
+          <div class="card-body p-4">
             <div class="row g-2 align-items-end mb-3">
               <div class="col-sm-3">
-                <label class="form-label small">Day</label>
+                <label class="form-label">Day</label>
                 <select id="avail-day" class="form-select">
                   <option>Mon</option><option>Tue</option><option>Wed</option>
                   <option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
                 </select>
               </div>
               <div class="col-sm-3">
-                <label class="form-label small">Start</label>
+                <label class="form-label">Start</label>
                 <input type="time" id="avail-start" class="form-control" value="18:00" />
               </div>
               <div class="col-sm-3">
-                <label class="form-label small">End</label>
+                <label class="form-label">End</label>
                 <input type="time" id="avail-end" class="form-control" value="20:00" />
               </div>
               <div class="col-sm-3">

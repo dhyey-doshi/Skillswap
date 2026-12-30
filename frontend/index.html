@@ -18,100 +18,56 @@
         SkillSwap
       </a>
       <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
-        <span id="api-status-badge" class="badge text-bg-secondary">Checking API...</span>
-        <a href="marketplace.html" class="btn btn-outline-light btn-sm">Marketplace</a>
+        <span id="api-status-badge" class="badge text-bg-secondary">Checking...</span>
+        <a href="marketplace.html" class="btn btn-outline-light btn-sm">Explore</a>
         <a href="sessions.html" class="btn btn-outline-light btn-sm">Sessions</a>
-        <a href="coins.html" class="btn btn-outline-light btn-sm">SkillCoins</a>
-        <a id="nav-auth-link" href="auth.html" class="btn btn-primary btn-sm">Login / Register</a>
+        <a href="coins.html" class="btn btn-outline-light btn-sm">Coins</a>
+        <a id="nav-auth-link" href="auth.html" class="btn btn-primary btn-sm">Login</a>
       </div>
     </div>
   </nav>
 
-  <div class="brutal-ticker">
-    <div class="container-fluid px-0">
-      <span>PEER-TO-PEER SKILL EXCHANGE</span><span class="dot">//</span>
-      <span>RULE-BASED MATCHING 0–100</span><span class="dot">//</span>
-      <span>TEACH +20 SKILLCOINS</span><span class="dot">//</span>
-      <span>LEARN -20 SKILLCOINS</span><span class="dot">//</span>
-      <span>MYSQL + FLASK + BOOTSTRAP 5</span>
-    </div>
-  </div>
-
   <main class="container py-5">
-    <!-- Hero Grid -->
-    <div class="row g-4 align-items-center mb-5">
-      <div class="col-lg-7">
-        <div class="brutal-kicker mb-3">SEMESTER III // PEER LEARNING ECOSYSTEM</div>
-        <h1 class="brutal-hero-title mb-4">
-          TEACH WHAT YOU <span class="brutal-highlight">KNOW.</span><br />
-          LEARN WHAT YOU <span class="brutal-highlight-blue">NEED.</span>
-        </h1>
-        <p class="fs-5 mb-4" style="max-width: 540px;">
-          No opaque AI black boxes. Connect with students who have complementary skills,
-          transparent 0–100 match scores, and a fair SkillCoin ledger.
-        </p>
-        <div class="d-flex flex-wrap gap-3">
-          <a href="marketplace.html" class="btn btn-primary btn-lg px-4">Open Marketplace →</a>
-          <a href="auth.html" class="btn btn-outline-light btn-lg px-4">Create Profile</a>
-        </div>
-      </div>
-
-      <div class="col-lg-5">
-        <div class="row g-3">
-          <div class="col-6">
-            <div class="brutal-stat is-dark">
-              <div class="brutal-stat-num">0–100</div>
-              <div class="font-mono small mt-2 text-uppercase">Explainable Score</div>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="brutal-stat is-amber">
-              <div class="brutal-stat-num">+20 SC</div>
-              <div class="font-mono small mt-2 text-uppercase">Per Taught Session</div>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="brutal-stat is-cobalt">
-              <div class="brutal-stat-num">FIFO</div>
-              <div class="font-mono small mt-2 text-uppercase">Request Queue</div>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="brutal-stat is-accent">
-              <div class="brutal-stat-num">100%</div>
-              <div class="font-mono small mt-2 text-uppercase">MySQL Persisted</div>
-            </div>
+    <div class="card p-4 p-md-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="brutal-hero-title mb-3">
+            Teach what you <span class="brutal-highlight">know.</span><br />
+            Learn what you <span class="brutal-highlight-blue">need.</span>
+          </h1>
+          <p class="fs-5 text-muted mb-4" style="max-width: 540px;">
+            Connect with students who have complementary skills, see transparent match reasons, and swap sessions using SkillCoins.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="marketplace.html" class="btn btn-primary btn-lg px-4">Explore Skills →</a>
+            <a href="auth.html" class="btn btn-outline-light btn-lg px-4">Get Started</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 3-Step Workflow -->
-    <section id="how-it-works" class="row g-4">
+    <section class="row g-4">
       <div class="col-md-4">
         <div class="card h-100">
-          <div class="card-header">01 // Profile &amp; Skills</div>
+          <div class="card-header">1. Set your profile</div>
           <div class="card-body">
-            <h4 class="fw-bold text-uppercase mb-2">List Teach &amp; Learn</h4>
-            <p class="mb-0">Add what you can teach, what you want to learn, your languages, and weekly time slots.</p>
+            <p class="mb-0">List skills you can teach, skills you want to learn, and when you're free.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="card h-100">
-          <div class="card-header">02 // Rule-Based Match</div>
+          <div class="card-header">2. Find a peer match</div>
           <div class="card-body">
-            <h4 class="fw-bold text-uppercase mb-2">See Every Reason</h4>
-            <p class="mb-0">Every peer match shows exact points for skill, schedule overlap, language, and mutual swaps.</p>
+            <p class="mb-0">Browse the marketplace or run a 0–100 compatibility check with clear reasons.</p>
           </div>
         </div>
       </div>
       <div class="col-md-4">
         <div class="card h-100">
-          <div class="card-header">03 // Sessions &amp; Coins</div>
+          <div class="card-header">3. Learn &amp; earn coins</div>
           <div class="card-body">
-            <h4 class="fw-bold text-uppercase mb-2">Schedule &amp; Earn</h4>
-            <p class="mb-0">Accept requests, complete sessions, leave 1–5 star reviews, and settle SkillCoins atomically.</p>
+            <p class="mb-0">Schedule sessions, leave reviews, and earn +20 SkillCoins for every session you teach.</p>
           </div>
         </div>
       </div>
