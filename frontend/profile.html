@@ -10,21 +10,28 @@
   />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<body>
+  <nav class="navbar navbar-expand-lg">
     <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html">SkillSwap</a>
-      <div class="ms-auto d-flex align-items-center gap-2">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark">SS</span>
+        SkillSwap
+      </a>
+      <div class="ms-auto d-flex flex-wrap align-items-center gap-2">
         <a href="marketplace.html" class="btn btn-outline-light btn-sm">Marketplace</a>
         <a href="sessions.html" class="btn btn-outline-light btn-sm">Sessions</a>
         <a href="coins.html" class="btn btn-outline-light btn-sm">SkillCoins</a>
-        <span id="nav-student-name" class="text-light small"></span>
-        <button id="logout-btn" class="btn btn-outline-light btn-sm">Logout</button>
+        <span id="nav-student-name" class="badge text-bg-light"></span>
+        <button id="logout-btn" class="btn btn-outline-danger btn-sm">Logout</button>
       </div>
     </div>
   </nav>
 
   <main class="container py-4">
+    <div class="mb-4">
+      <div class="brutal-kicker mb-2">STUDENT // SKILLS &amp; AVAILABILITY</div>
+      <h2 class="fw-bold text-uppercase mb-0">My Profile</h2>
+    </div>
     <div id="profile-alert" class="alert d-none" role="alert"></div>
 
     <div class="row g-4">
