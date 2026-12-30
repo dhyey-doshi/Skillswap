@@ -1,0 +1,31 @@
+"""Flask API entry point for SkillSwap."""
+
+import os
+from dotenv import load_dotenv
+from flask import Flask, jsonify
+from flask_cors import CORS
+
+from db import check_db_health
+
+load_dotenv()
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-secret-change-me")
+CORS(app)
+
+
+@app.get("/api/health")
+def health():
+    """Health check endpoint verifying API and MySQL status."""
+    db_ok, db_detail = check_db_health()
+    status_code = 200 if db_ok else 503
+    return jsonify({
+        "status": "ok" if db_ok else "degraded",
+        "database": db_detail,
+    }), status_code
+
+
+if __name__ == "__main__":
+    port = int(os.getenv("PORT", "5000"))
+    debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host="0.0.0.0", port=port, debug=debug)
