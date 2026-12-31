@@ -9,6 +9,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
 </head>
 <body>
   <nav class="navbar navbar-expand-lg">
@@ -21,6 +22,7 @@
         <a href="marketplace.html" class="btn btn-outline-light btn-sm">Explore</a>
         <a href="sessions.html" class="btn btn-outline-light btn-sm">Sessions</a>
         <a href="coins.html" class="btn btn-outline-light btn-sm">Coins</a>
+        <button type="button" id="theme-toggle-btn" class="btn btn-outline-light btn-sm">Dark Mode</button>
         <span id="nav-student-name" class="badge text-bg-light"></span>
         <button id="logout-btn" class="btn btn-outline-danger btn-sm">Logout</button>
       </div>
@@ -92,11 +94,11 @@
         <div class="card">
           <div class="card-body p-4">
             <div class="row g-2 align-items-end mb-4">
-              <div class="col-sm-5">
+              <div class="col-md-5">
                 <label class="form-label">Skill</label>
                 <select id="skill-select" class="form-select"></select>
               </div>
-              <div class="col-sm-3">
+              <div class="col-md-3 col-sm-6">
                 <label class="form-label">Level</label>
                 <select id="skill-level" class="form-select">
                   <option value="beginner">Beginner</option>
@@ -104,7 +106,7 @@
                   <option value="advanced">Advanced</option>
                 </select>
               </div>
-              <div class="col-sm-4 d-flex gap-2">
+              <div class="col-md-4 col-sm-6 d-flex gap-2">
                 <button type="button" id="add-teach-btn" class="btn btn-outline-success w-50">+ Teach</button>
                 <button type="button" id="add-learn-btn" class="btn btn-outline-primary w-50">+ Learn</button>
               </div>

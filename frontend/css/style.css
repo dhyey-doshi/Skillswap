@@ -1,17 +1,31 @@
-/* SkillSwap Clean Brutalist Design System — Simple, Bold, Accessible */
+/* SkillSwap Clean Brutalist Design System — Light & Dark Mode */
 @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@700&display=swap");
 
 :root {
   --bg-paper: #f8f7f4;
   --surface: #ffffff;
+  --surface-alt: #f0eee9;
   --ink: #111111;
   --muted: #525252;
+  --border-color: #111111;
+  --shadow-color: #111111;
   --accent-primary: #ff4f28;   /* Signal Vermilion */
   --accent-secondary: #1d4ed8; /* Electric Cobalt */
   --accent-coin: #ffb800;      /* Solid Amber */
   --accent-mint: #00c471;      /* Solid Emerald */
-  --border: 2px solid #111111;
-  --shadow: 3px 3px 0 #111111;
+  --border: 2px solid var(--border-color);
+  --shadow: 3px 3px 0 var(--shadow-color);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #121212;
+  --surface: #1c1c1c;
+  --surface-alt: #252525;
+  --ink: #f3f1ec;
+  --muted: #b3afa6;
+  --border-color: #e5e2dc;
+  --shadow-color: #000000;
 }
 
 * {
@@ -25,6 +39,10 @@ body {
   min-height: 100vh;
 }
 
+.text-muted {
+  color: var(--muted) !important;
+}
+
 .font-mono,
 .brutal-kicker {
   font-family: "Space Mono", ui-monospace, monospace;
@@ -33,7 +51,7 @@ body {
 /* Navbar */
 .navbar {
   background-color: var(--surface) !important;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--border-color);
   padding: 0.75rem 0;
 }
 
@@ -53,8 +71,9 @@ body {
   justify-content: center;
   width: 28px;
   height: 28px;
-  background: var(--ink);
+  background: #111111;
   color: var(--accent-coin);
+  border: 1.5px solid var(--border-color);
   font-family: "Space Mono", monospace;
   font-size: 0.8rem;
   font-weight: 700;
@@ -64,12 +83,13 @@ body {
 .card,
 .modal-content {
   background-color: var(--surface);
+  color: var(--ink);
   border: var(--border) !important;
   box-shadow: var(--shadow) !important;
 }
 
 .card-header {
-  background-color: var(--bg-paper) !important;
+  background-color: var(--surface-alt) !important;
   color: var(--ink) !important;
   border-bottom: var(--border) !important;
   font-weight: 700;
@@ -77,8 +97,18 @@ body {
   padding: 0.75rem 1.1rem;
 }
 
+.modal-header,
+.modal-footer {
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
 .card.border-warning {
   background-color: var(--accent-coin) !important;
+  color: #111111 !important;
 }
 
 /* Headings & Highlights */
@@ -94,7 +124,7 @@ body {
   background: var(--accent-primary);
   color: #ffffff;
   padding: 0.04em 0.22em;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--border-color);
 }
 
 .brutal-highlight-blue {
@@ -102,14 +132,14 @@ body {
   background: var(--accent-secondary);
   color: #ffffff;
   padding: 0.04em 0.22em;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--border-color);
 }
 
 .brutal-kicker {
   display: inline-block;
   background: var(--accent-coin);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #111111;
+  border: 2px solid var(--border-color);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -121,19 +151,19 @@ body {
 .btn {
   font-weight: 700;
   font-size: 0.875rem;
-  border: 2px solid var(--ink) !important;
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 2px solid var(--border-color) !important;
+  box-shadow: 2px 2px 0 var(--shadow-color);
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .btn:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow-color);
 }
 
 .btn:active {
   transform: translate(1px, 1px) !important;
-  box-shadow: 1px 1px 0 var(--ink) !important;
+  box-shadow: 1px 1px 0 var(--shadow-color) !important;
 }
 
 .btn-link {
@@ -148,11 +178,16 @@ body {
 
 .btn-success {
   background-color: var(--accent-mint) !important;
-  color: var(--ink) !important;
+  color: #111111 !important;
 }
 
 .btn-dark {
-  background-color: var(--ink) !important;
+  background-color: #111111 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .btn-dark {
+  background-color: var(--accent-secondary) !important;
   color: #ffffff !important;
 }
 
@@ -165,7 +200,7 @@ body {
 .btn-outline-light.active,
 .btn-outline-light:hover {
   background-color: var(--accent-coin) !important;
-  color: var(--ink) !important;
+  color: #111111 !important;
 }
 
 .btn-outline-primary {
@@ -185,7 +220,7 @@ body {
 
 .btn-outline-success:hover {
   background-color: var(--accent-mint) !important;
-  color: var(--ink) !important;
+  color: #111111 !important;
 }
 
 .btn-outline-danger {
@@ -203,18 +238,48 @@ body {
   color: var(--ink) !important;
 }
 
+.btn-outline-secondary:hover {
+  background-color: var(--surface-alt) !important;
+  color: var(--ink) !important;
+}
+
 /* Forms */
 .form-control,
 .form-select {
-  border: 2px solid var(--ink) !important;
+  border: 2px solid var(--border-color) !important;
   background-color: var(--surface) !important;
   color: var(--ink) !important;
+}
+
+.form-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  padding-right: 2.25rem !important;
+  text-overflow: ellipsis;
+}
+
+.form-select::picker-icon {
+  display: none !important;
+}
+
+[data-theme="dark"] .text-danger {
+  color: #ff6b4a !important;
+}
+
+.form-control:disabled {
+  background-color: var(--surface-alt) !important;
+  color: var(--muted) !important;
+}
+
+.form-control::placeholder {
+  color: var(--muted) !important;
 }
 
 .form-control:focus,
 .form-select:focus {
   box-shadow: 3px 3px 0 var(--accent-secondary) !important;
-  border-color: var(--ink) !important;
+  border-color: var(--border-color) !important;
 }
 
 .form-label {
@@ -225,7 +290,7 @@ body {
 
 /* Badges & Alerts */
 .badge {
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--border-color);
   font-weight: 700;
   font-size: 0.72rem;
   padding: 0.3em 0.55em;
@@ -238,7 +303,7 @@ body {
 
 .text-bg-success {
   background-color: var(--accent-mint) !important;
-  color: var(--ink) !important;
+  color: #111111 !important;
 }
 
 .text-bg-danger {
@@ -247,24 +312,29 @@ body {
 }
 
 .text-bg-secondary {
-  background-color: var(--ink) !important;
+  background-color: #111111 !important;
   color: #ffffff !important;
 }
 
 .text-bg-light {
-  background-color: var(--bg-paper) !important;
+  background-color: var(--surface-alt) !important;
   color: var(--ink) !important;
 }
 
 .alert {
-  border: 2px solid var(--ink) !important;
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 2px solid var(--border-color) !important;
+  box-shadow: 2px 2px 0 var(--shadow-color);
   font-weight: 500;
+}
+
+[data-theme="dark"] .alert-light {
+  background-color: var(--surface-alt);
+  color: var(--ink);
 }
 
 /* Tabs */
 .nav-tabs {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--border-color);
   gap: 0.25rem;
 }
 
@@ -281,21 +351,35 @@ body {
 
 .nav-tabs .nav-link.active {
   background-color: var(--accent-coin);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #111111;
+  border: 2px solid var(--border-color);
   border-bottom-color: var(--accent-coin);
 }
 
-/* Tables & Borders */
-.table thead th {
-  background-color: var(--ink);
-  color: var(--surface);
-  font-size: 0.78rem;
-  font-weight: 700;
-  border-bottom: 2px solid var(--ink);
+/* Tables, List Groups & Borders */
+.table {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--ink);
+  --bs-table-hover-bg: var(--surface-alt);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-border-color: var(--border-color);
+  color: var(--ink);
 }
 
-.list-group-item,
+.table thead th {
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.list-group-item {
+  background-color: transparent !important;
+  color: var(--ink) !important;
+  border-color: var(--border-color) !important;
+}
+
 .border {
-  border-color: var(--ink) !important;
+  border-color: var(--border-color) !important;
 }
